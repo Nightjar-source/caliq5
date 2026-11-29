@@ -104,43 +104,39 @@ fun MonthlyAverageScreen(viewModel: AppViewModel) {
 
             val monthNames = listOf("الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر")
 
-            items(
-                count = grades.size, 
-                key = { index -> grades[index].id },
-                span = { index ->
-                    if (maxLineSpan > 1 && grades.size % maxLineSpan == 1 && index == grades.lastIndex) {
-                        androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan)
-                    } else {
-                        androidx.compose.foundation.lazy.grid.GridItemSpan(1)
-                    }
-                }
-            ) { index ->
-                val gradeItem = grades[index]
-                val isOrphan = index == grades.lastIndex && grades.size > 1
-
-                Box(
+            item(key = "months_flow", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
+                FlowRow(
                     modifier = Modifier
-                        .animateItem(
-                            fadeInSpec = androidx.compose.animation.core.tween(300, easing = androidx.compose.animation.core.FastOutSlowInEasing),
-                            fadeOutSpec = androidx.compose.animation.core.tween(220, easing = androidx.compose.animation.core.FastOutSlowInEasing),
-                            placementSpec = androidx.compose.animation.core.spring(
+                        .fillMaxWidth()
+                        .animateContentSize(
+                            animationSpec = androidx.compose.animation.core.spring(
                                 dampingRatio = androidx.compose.animation.core.Spring.DampingRatioLowBouncy,
                                 stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
                             )
-                        )
-                        .fillMaxWidth()
-                        .popInOnInitialLoad(index + 2),
-                    contentAlignment = Alignment.Center
+                        ),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    MonthRowItem(
-                        index = index,
-                        gradeItem = gradeItem,
-                        monthNames = monthNames,
-                        totalCount = grades.size,
-                        isTrailingOdd = isOrphan,
-                        onValueChange = { viewModel.updateMonthGrade(index, it) },
-                        onRemove = { viewModel.removeMonthGrade(index) }
-                    )
+                    grades.forEachIndexed { index, gradeItem ->
+                        key(gradeItem.id) {
+                            Box(
+                                modifier = Modifier
+                                    .widthIn(min = 260.dp, max = 380.dp)
+                                    .popInOnInitialLoad(index + 2),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                MonthRowItem(
+                                    index = index,
+                                    gradeItem = gradeItem,
+                                    monthNames = monthNames,
+                                    totalCount = grades.size,
+                                    isTrailingOdd = false,
+                                    onValueChange = { viewModel.updateMonthGrade(index, it) },
+                                    onRemove = { viewModel.removeMonthGrade(index) }
+                                )
+                            }
+                        }
+                    }
                 }
             }
 
