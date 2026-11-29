@@ -316,7 +316,7 @@ fun AboutScreen(viewModel: AppViewModel) {
             item(
                 key = "about_bot_books",
                 span = {
-                    if (maxLineSpan == 2) {
+                    if (maxLineSpan > 1 && 3 % maxLineSpan == 1) {
                         androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan)
                     } else {
                         androidx.compose.foundation.lazy.grid.GridItemSpan(1)

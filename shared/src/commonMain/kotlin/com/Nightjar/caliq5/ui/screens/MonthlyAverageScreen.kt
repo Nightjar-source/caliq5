@@ -116,7 +116,7 @@ fun MonthlyAverageScreen(viewModel: AppViewModel) {
                 }
             ) { index ->
                 val gradeItem = grades[index]
-                val isTrailingOdd = grades.size % 2 != 0 && index == grades.lastIndex
+                val isOrphan = index == grades.lastIndex && grades.size > 1
 
                 Box(
                     modifier = Modifier
@@ -137,7 +137,7 @@ fun MonthlyAverageScreen(viewModel: AppViewModel) {
                         gradeItem = gradeItem,
                         monthNames = monthNames,
                         totalCount = grades.size,
-                        isTrailingOdd = isTrailingOdd,
+                        isTrailingOdd = isOrphan,
                         onValueChange = { viewModel.updateMonthGrade(index, it) },
                         onRemove = { viewModel.removeMonthGrade(index) }
                     )
@@ -227,8 +227,30 @@ private fun MonthRowItem(
         
         AnimatedVisibility(
             visible = totalCount > 2 && index >= 2,
-            enter = fadeIn(androidx.compose.animation.core.tween(250)) + expandHorizontally(androidx.compose.animation.core.spring(dampingRatio = androidx.compose.animation.core.Spring.DampingRatioLowBouncy, stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow)),
-            exit = fadeOut(androidx.compose.animation.core.tween(200)) + shrinkHorizontally(androidx.compose.animation.core.spring(dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy, stiffness = androidx.compose.animation.core.Spring.StiffnessMedium))
+            enter = scaleIn(
+                initialScale = 0.72f,
+                animationSpec = androidx.compose.animation.core.spring(
+                    dampingRatio = androidx.compose.animation.core.Spring.DampingRatioLowBouncy,
+                    stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
+                )
+            ) + expandHorizontally(
+                animationSpec = androidx.compose.animation.core.spring(
+                    dampingRatio = androidx.compose.animation.core.Spring.DampingRatioLowBouncy,
+                    stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
+                )
+            ),
+            exit = scaleOut(
+                targetScale = 0.72f,
+                animationSpec = androidx.compose.animation.core.spring(
+                    dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy,
+                    stiffness = androidx.compose.animation.core.Spring.StiffnessMedium
+                )
+            ) + shrinkHorizontally(
+                animationSpec = androidx.compose.animation.core.spring(
+                    dampingRatio = androidx.compose.animation.core.Spring.DampingRatioNoBouncy,
+                    stiffness = androidx.compose.animation.core.Spring.StiffnessMedium
+                )
+            )
         ) {
             CaliqIconButton(
                 onClick = onRemove,

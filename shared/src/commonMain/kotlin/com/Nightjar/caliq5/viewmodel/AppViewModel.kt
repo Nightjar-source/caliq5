@@ -934,8 +934,14 @@ class AppViewModel : ViewModel() {
     }
 
     private fun getCurrentDateString(): String {
-        val instant = kotlinx.datetime.Clock.System.now()
-        val localDateTime = instant.toLocalDateTime(kotlinx.datetime.TimeZone.currentSystemDefault())
+        return try {
+            val instant = kotlinx.datetime.Clock.System.now()
+            val tz = try {
+                kotlinx.datetime.TimeZone.currentSystemDefault()
+            } catch (_: Throwable) {
+                kotlinx.datetime.TimeZone.UTC
+            }
+            val localDateTime = instant.toLocalDateTime(tz)
         
         val dayOfWeekAr = when (localDateTime.dayOfWeek) {
             kotlinx.datetime.DayOfWeek.MONDAY -> "الاثنين"
@@ -959,6 +965,9 @@ class AppViewModel : ViewModel() {
         val minute = localDateTime.minute.toString().padStart(2, '0')
         val second = localDateTime.second.toString().padStart(2, '0')
         
-        return "$dayOfWeekAr $day-$month-$year | $hour12:$minute:$second $amPm"
+        "$dayOfWeekAr $day-$month-$year | $hour12:$minute:$second $amPm"
+        } catch (_: Throwable) {
+            "اليوم"
+        }
     }
 }
