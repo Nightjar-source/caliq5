@@ -2,8 +2,32 @@ package com.Nightjar.caliq5.export
 
 import com.Nightjar.caliq5.viewmodel.ResultDisplayState
 
-private fun printHtmlReport(html: String): Unit = js("""
-    (function(reportHtml) {
+private fun printHtmlReport(html: String, fileTitle: String): Unit = js("""
+    (function(reportHtml, title) {
+        if (typeof html2pdf !== 'undefined') {
+            var wrapper = document.createElement('div');
+            wrapper.style.position = 'fixed';
+            wrapper.style.left = '-10000px';
+            wrapper.style.top = '0';
+            wrapper.style.width = '800px';
+            wrapper.style.background = '#ffffff';
+            wrapper.style.color = '#111827';
+            wrapper.style.direction = 'rtl';
+            wrapper.innerHTML = reportHtml;
+            document.body.appendChild(wrapper);
+            html2pdf().set({
+                margin: 0.3,
+                filename: 'تطبيق الاعفاء والسعي - ' + title + '.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                jsPDF: { unit: 'in', format: 'a4', orientation: 'portrait' }
+            }).from(wrapper).save().then(function() {
+                wrapper.remove();
+            }, function() {
+                wrapper.remove();
+            });
+            return;
+        }
         var existing = document.getElementById('caliq5-print-report');
         if (existing) existing.remove();
         var style = document.getElementById('caliq5-print-style');
@@ -22,7 +46,7 @@ private fun printHtmlReport(html: String): Unit = js("""
             if (el) el.remove();
         };
         window.print();
-    })(html)
+    })(html, fileTitle)
 """)
 
 private fun escapeHtml(text: String): String =
@@ -91,7 +115,7 @@ actual object PdfExporter {
                 }
             }
             sb.append("</div>")
-            printHtmlReport(sb.toString())
+            printHtmlReport(sb.toString(), result.title)
         } catch (_: Throwable) {
         }
     }
