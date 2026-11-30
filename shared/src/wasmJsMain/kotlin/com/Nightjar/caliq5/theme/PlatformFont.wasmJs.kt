@@ -4,4 +4,4 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.font.FontFamily
 
 @Composable
-actual fun rememberDefaultBodyFontFamily(): FontFamily = NotoSansArabicFontFamily
+actual fun rememberDefaultBodyFontFamily(): FontFamily = FontFamily.Default
