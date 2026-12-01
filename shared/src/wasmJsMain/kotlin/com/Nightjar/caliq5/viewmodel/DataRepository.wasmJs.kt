@@ -4,8 +4,12 @@ import com.Nightjar.caliq5.data.*
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
-private fun storageGet(key: String): String? = js("window.localStorage.getItem(key)")
-private fun storageSet(key: String, value: String): Unit = js("window.localStorage.setItem(key, value)")
+private fun storageGet(key: String): String? =
+    try { kotlinx.browser.window.localStorage.getItem(key) } catch (_: Throwable) { null }
+
+private fun storageSet(key: String, value: String) {
+    try { kotlinx.browser.window.localStorage.setItem(key, value) } catch (_: Throwable) {}
+}
 
 actual object DataRepository {
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }

@@ -110,8 +110,8 @@ fun MonthlyAverageScreen(viewModel: AppViewModel) {
                         .fillMaxWidth()
                         .animateContentSize(
                             animationSpec = androidx.compose.animation.core.spring(
-                                dampingRatio = androidx.compose.animation.core.Spring.DampingRatioLowBouncy,
-                                stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
+                                dampingRatio = 0.72f,
+                                stiffness = 240f
                             )
                         ),
                     horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),

@@ -180,8 +180,8 @@ fun ExemptionInputScreen(viewModel: AppViewModel) {
                                 fadeInSpec = androidx.compose.animation.core.tween(250),
                                 fadeOutSpec = androidx.compose.animation.core.tween(200),
                                 placementSpec = spring(
-                                    dampingRatio = Spring.DampingRatioLowBouncy,
-                                    stiffness = Spring.StiffnessMediumLow
+                                    dampingRatio = 0.72f,
+                                    stiffness = 240f
                                 )
                             )
                             .popInOnInitialLoad(index + 1)
@@ -223,8 +223,8 @@ fun ExemptionInputScreen(viewModel: AppViewModel) {
                                 fadeInSpec = androidx.compose.animation.core.tween(300),
                                 fadeOutSpec = androidx.compose.animation.core.tween(200),
                                 placementSpec = spring(
-                                    dampingRatio = Spring.DampingRatioLowBouncy,
-                                    stiffness = Spring.StiffnessMediumLow
+                                    dampingRatio = 0.72f,
+                                    stiffness = 240f
                                 )
                             )
                             .fillMaxWidth()
@@ -256,8 +256,8 @@ fun ExemptionInputScreen(viewModel: AppViewModel) {
                             .popInOnInitialLoad(predefinedSubjects.size + customSubjects.size + 1)
                             .animateItem(
                                 placementSpec = spring(
-                                    dampingRatio = Spring.DampingRatioLowBouncy,
-                                    stiffness = Spring.StiffnessMediumLow
+                                    dampingRatio = 0.72f,
+                                    stiffness = 240f
                                 )
                             ),
                         contentAlignment = Alignment.Center
@@ -287,8 +287,8 @@ fun ExemptionInputScreen(viewModel: AppViewModel) {
                             .popInOnInitialLoad(predefinedSubjects.size + customSubjects.size + 2)
                             .animateItem(
                                 placementSpec = spring(
-                                    dampingRatio = Spring.DampingRatioLowBouncy,
-                                    stiffness = Spring.StiffnessMediumLow
+                                    dampingRatio = 0.72f,
+                                    stiffness = 240f
                                 )
                             ),
                         contentAlignment = Alignment.Center

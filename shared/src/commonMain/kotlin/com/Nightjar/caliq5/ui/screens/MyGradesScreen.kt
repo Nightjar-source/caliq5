@@ -1026,7 +1026,7 @@ Box(modifier = Modifier.fillMaxWidth()) {
                 Row(
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Start
+                    horizontalArrangement = Arrangement.Center
                 ) {
                     Surface(
                         shape = androidx.compose.foundation.shape.RoundedCornerShape(50),
@@ -1068,8 +1068,8 @@ Box(modifier = Modifier.fillMaxWidth()) {
                                 fadeInSpec = androidx.compose.animation.core.tween(350, easing = androidx.compose.animation.core.FastOutSlowInEasing),
                                 fadeOutSpec = androidx.compose.animation.core.tween(250, easing = androidx.compose.animation.core.FastOutSlowInEasing),
                                 placementSpec = androidx.compose.animation.core.spring(
-                                    dampingRatio = androidx.compose.animation.core.Spring.DampingRatioLowBouncy,
-                                    stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
+                                    dampingRatio = 0.72f,
+                                    stiffness = 240f
                                 )
                             )
                     ) {
@@ -1118,8 +1118,8 @@ Box(modifier = Modifier.fillMaxWidth()) {
                             .popInOnInitialLoad(subjectsList.size + 1)
                             .animateItem(
                                 placementSpec = androidx.compose.animation.core.spring(
-                                    dampingRatio = androidx.compose.animation.core.Spring.DampingRatioLowBouncy,
-                                    stiffness = androidx.compose.animation.core.Spring.StiffnessMediumLow
+                                    dampingRatio = 0.72f,
+                                    stiffness = 240f
                                 )
                             ),
                         contentAlignment = Alignment.Center
