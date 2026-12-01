@@ -1055,7 +1055,7 @@ Box(modifier = Modifier.fillMaxWidth()) {
                         }
                     }
                 ) { index, entry ->
-                    val isOrphan = sortedEntries.size > 1 && index == sortedEntries.lastIndex
+                    val isOrphan = index == sortedEntries.lastIndex
                     val isSubjectCustom = isCustomClass || !predefinedSubjects.contains(entry.name)
                     val isOptional = !isCustomClass && (com.Nightjar.caliq5.data.ClassData.getSubjects(selectedClassName).find { it.name == entry.name }?.optional == true)
                     val isSkipped = isOptional && entry.record.t1Val == "SKIPPED"

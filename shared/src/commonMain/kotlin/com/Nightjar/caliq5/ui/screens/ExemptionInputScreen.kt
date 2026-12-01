@@ -168,7 +168,7 @@ fun ExemptionInputScreen(viewModel: AppViewModel) {
                     }
                 ) { index, subject ->
                     val totalCount = predefinedSubjects.size + customSubjects.size
-                    val isOrphan = customSubjects.isEmpty() && index == predefinedSubjects.lastIndex && totalCount > 1
+                    val isOrphan = customSubjects.isEmpty() && index == predefinedSubjects.lastIndex
                     val entry = exemptionGrades[subject.name] ?: SubjectGradeEntry(
                         name = subject.name, grade = null, isSkipped = false
                     )
