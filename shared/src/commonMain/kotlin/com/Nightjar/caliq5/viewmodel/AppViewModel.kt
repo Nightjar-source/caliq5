@@ -545,7 +545,7 @@ class AppViewModel : ViewModel() {
                     viewModelScope.launch(Dispatchers.Default) {
                         saveHistory(
                             HistoryItem(
-                                id = "h_${kotlinx.datetime.Clock.System.now().toEpochMilliseconds()}",
+                                id = "h_${com.Nightjar.caliq5.utils.currentTimeMillis()}",
                                 type = ResultType.EXEMPTION,
                                 title = "نتيجة الاعفاء العام والفردي للصف $className",
                                 date = getCurrentDateString(),

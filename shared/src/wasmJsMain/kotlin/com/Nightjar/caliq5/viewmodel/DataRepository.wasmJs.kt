@@ -5,10 +5,15 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 
 private fun storageGet(key: String): String? =
-    try { kotlinx.browser.window.localStorage.getItem(key) } catch (_: Throwable) { null }
+    try { kotlinx.browser.window.localStorage.getItem(key) } catch (t: Throwable) {
+        println("DataRepository.wasmJs getItem($key) failed: ${t.message}")
+        null
+    }
 
 private fun storageSet(key: String, value: String) {
-    try { kotlinx.browser.window.localStorage.setItem(key, value) } catch (_: Throwable) {}
+    try { kotlinx.browser.window.localStorage.setItem(key, value) } catch (t: Throwable) {
+        println("DataRepository.wasmJs setItem($key) failed: ${t.message}")
+    }
 }
 
 actual object DataRepository {

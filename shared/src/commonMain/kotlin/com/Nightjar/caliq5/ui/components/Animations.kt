@@ -799,6 +799,7 @@ fun Modifier.expressive3DCurvature(
 }
 
 
+
 /**
  * Frosted Organic Capsule (تصميم الكبسولة الزجاجية العضوية بنسيج ملحي ناعم وتحدب ثلاثي الأبعاد):
  * - 25% translucent frosted glass surface tinted dynamically with theme color.
@@ -986,4 +987,33 @@ fun Modifier.frostedOrganicCapsule(
             }
         }
 }
+
+/**
+ * 3D Matrix4-style liquid spring entrance modifier (GPU Draw-phase only).
+ * Animates perspective tilt (rotationX), scale, vertical glide, and alpha simultaneously.
+ */
+@Composable
+fun Modifier.liquid3DEntrance(key: Any? = Unit): Modifier {
+    val progress = remember(key) { Animatable(0f) }
+    LaunchedEffect(key) {
+        progress.animateTo(
+            targetValue = 1f,
+            animationSpec = spring(
+                dampingRatio = 0.70f,
+                stiffness = 220f
+            )
+        )
+    }
+    return this.graphicsLayer {
+        val p = progress.value
+        val inv = 1f - p
+        cameraDistance = 14f * density
+        rotationX = inv * 18f
+        scaleX = 0.88f + 0.12f * p
+        scaleY = 0.88f + 0.12f * p
+        translationY = inv * 28f
+        alpha = p.coerceIn(0f, 1f)
+    }
+}
+
 

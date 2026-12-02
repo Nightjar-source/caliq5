@@ -176,6 +176,7 @@ fun ExemptionInputScreen(viewModel: AppViewModel) {
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .fillMaxWidth()
+                            .liquid3DEntrance(subject.name)
                             .animateItem(
                                 fadeInSpec = androidx.compose.animation.core.tween(250),
                                 fadeOutSpec = androidx.compose.animation.core.tween(200),

@@ -122,6 +122,7 @@ fun MonthlyAverageScreen(viewModel: AppViewModel) {
                             Box(
                                 modifier = Modifier
                                     .widthIn(min = 260.dp, max = 380.dp)
+                                    .liquid3DEntrance(gradeItem.id)
                                     .popInOnInitialLoad(index + 2),
                                 contentAlignment = Alignment.Center
                             ) {

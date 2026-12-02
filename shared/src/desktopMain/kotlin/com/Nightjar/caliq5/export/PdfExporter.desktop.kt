@@ -5,6 +5,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.awt.Desktop
 import java.io.File
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 actual object PdfExporter {
     actual suspend fun export(result: ResultDisplayState) {
@@ -12,8 +15,10 @@ actual object PdfExporter {
             try {
                 val outDir = File(System.getProperty("user.home"), "Downloads").takeIf { it.exists() }
                     ?: File(System.getProperty("user.home"))
-                val file = File(outDir, "caliq5_result_${System.currentTimeMillis()}.txt")
-                file.writeText("Caliq 5 Result\n${result}", Charsets.UTF_8)
+                val dateStr = SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.ENGLISH).format(Date())
+                val html = PdfReportHtmlBuilder.build(result, dateStr)
+                val file = File(outDir, "Caliq5_${System.currentTimeMillis()}.html")
+                file.writeText(html, Charsets.UTF_8)
                 if (Desktop.isDesktopSupported()) {
                     Desktop.getDesktop().open(file)
                 }

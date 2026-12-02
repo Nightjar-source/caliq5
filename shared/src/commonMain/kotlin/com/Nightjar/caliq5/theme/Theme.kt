@@ -372,6 +372,12 @@ fun CaliqTheme(
         backgroundColor = animatedColorScheme.primary.copy(alpha = if (darkTheme) 0.40f else 0.30f)
     )
 
+    val fontFamilyResolver = androidx.compose.ui.platform.LocalFontFamilyResolver.current
+    val bodyFont = rememberDefaultBodyFontFamily()
+    androidx.compose.runtime.LaunchedEffect(bodyFont) {
+        runCatching { fontFamilyResolver.preload(bodyFont) }
+    }
+
     androidx.compose.runtime.CompositionLocalProvider(
         LocalIsDark provides darkTheme,
         LocalSuccessColor provides if (darkTheme) Color(0xFF4ADE80) else Color(0xFF28A745),

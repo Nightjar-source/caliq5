@@ -1063,6 +1063,7 @@ Box(modifier = Modifier.fillMaxWidth()) {
                         contentAlignment = Alignment.Center,
                         modifier = Modifier
                             .fillMaxWidth()
+                            .liquid3DEntrance(entry.id)
                             .popInOnInitialLoad(index + 1)
                             .animateItem(
                                 fadeInSpec = androidx.compose.animation.core.tween(350, easing = androidx.compose.animation.core.FastOutSlowInEasing),
@@ -1206,7 +1207,7 @@ Box(modifier = Modifier.fillMaxWidth()) {
                                                 !t1Done || !midDone || !t2Done
                                             }
                                         }
-                                        onSave(StudentRecord(student?.id ?: "st_${kotlinx.datetime.Clock.System.now().toEpochMilliseconds()}", name, selectedClassName, subjectsMap.toMap()), hasEmptyGrades)
+                                        onSave(StudentRecord(student?.id ?: "st_${com.Nightjar.caliq5.utils.currentTimeMillis()}", name, selectedClassName, subjectsMap.toMap()), hasEmptyGrades)
                                     }
                                 },
                                 modifier = Modifier.flex { grow(if (student != null) 1f else 2f); basis(130.dp) },
