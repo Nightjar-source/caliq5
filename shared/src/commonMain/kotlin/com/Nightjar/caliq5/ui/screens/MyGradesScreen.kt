@@ -1064,7 +1064,6 @@ Box(modifier = Modifier.fillMaxWidth()) {
                         modifier = Modifier
                             .fillMaxWidth()
                             .liquid3DEntrance(entry.id)
-                            .popInOnInitialLoad(index + 1)
                             .animateItem(
                                 fadeInSpec = androidx.compose.animation.core.tween(350, easing = androidx.compose.animation.core.FastOutSlowInEasing),
                                 fadeOutSpec = androidx.compose.animation.core.tween(250, easing = androidx.compose.animation.core.FastOutSlowInEasing),

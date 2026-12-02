@@ -606,7 +606,7 @@ class AppViewModel : ViewModel() {
             viewModelScope.launch(Dispatchers.Default) {
                 saveHistory(
                     HistoryItem(
-                        id = "h_${kotlinx.datetime.Clock.System.now().toEpochMilliseconds()}",
+                        id = "h_${com.Nightjar.caliq5.utils.currentTimeMillis()}",
                         type = ResultType.ANNUAL,
                         title = "نتيجة معدل السعي السنوي لمادة $name",
                         date = getCurrentDateString(),
@@ -672,7 +672,7 @@ class AppViewModel : ViewModel() {
             viewModelScope.launch(Dispatchers.Default) {
                 saveHistory(
                     HistoryItem(
-                        id = "h_${kotlinx.datetime.Clock.System.now().toEpochMilliseconds()}",
+                        id = "h_${com.Nightjar.caliq5.utils.currentTimeMillis()}",
                         type = ResultType.MONTHLY,
                         title = "نتيجة المعدل الفصلي لمادة $name",
                         date = getCurrentDateString(),
@@ -723,7 +723,7 @@ class AppViewModel : ViewModel() {
             viewModelScope.launch(Dispatchers.Default) {
                 saveHistory(
                     HistoryItem(
-                        id = "h_${kotlinx.datetime.Clock.System.now().toEpochMilliseconds()}",
+                        id = "h_${com.Nightjar.caliq5.utils.currentTimeMillis()}",
                         type = ResultType.TERM2,
                         title = "نتيجة درجة الفصل الثاني لمادة $name",
                         date = getCurrentDateString(),
@@ -935,7 +935,7 @@ class AppViewModel : ViewModel() {
 
     private fun getCurrentDateString(): String {
         return try {
-            val instant = kotlinx.datetime.Clock.System.now()
+            val instant = kotlinx.datetime.Instant.fromEpochMilliseconds(com.Nightjar.caliq5.utils.currentTimeMillis())
             val tz = try {
                 kotlinx.datetime.TimeZone.currentSystemDefault()
             } catch (_: Throwable) {

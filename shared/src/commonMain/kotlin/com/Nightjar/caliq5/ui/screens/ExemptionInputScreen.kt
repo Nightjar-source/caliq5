@@ -229,7 +229,7 @@ fun ExemptionInputScreen(viewModel: AppViewModel) {
                                 )
                             )
                             .fillMaxWidth()
-                            .popInOnInitialLoad(predefinedSubjects.size + index + 1),
+                            .liquid3DEntrance(subject.id),
                         contentAlignment = Alignment.Center
                     ) {
                         val isLone = index == customSubjects.lastIndex
