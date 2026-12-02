@@ -129,6 +129,12 @@ fun MonthlyAverageScreen(viewModel: AppViewModel) {
                                 stiffness = 260f
                             )
                         )
+                        .animateContentSize(
+                            animationSpec = androidx.compose.animation.core.spring(
+                                dampingRatio = 0.78f,
+                                stiffness = 240f
+                            )
+                        )
                         .liquid3DEntrance(gradeItem.id),
                     contentAlignment = Alignment.Center
                 ) {

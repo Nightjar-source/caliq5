@@ -1073,7 +1073,7 @@ Box(modifier = Modifier.fillMaxWidth()) {
                                 )
                             )
                     ) {
-                        Box(modifier = if (isOrphan) Modifier.widthIn(max = 460.dp).fillMaxWidth() else Modifier.fillMaxWidth()) {
+                        Box(modifier = (if (isOrphan) Modifier.widthIn(max = 460.dp).fillMaxWidth() else Modifier.fillMaxWidth()).animateContentSize(androidx.compose.animation.core.spring(dampingRatio = 0.78f, stiffness = 240f))) {
                             SubjectGradeEditCard(
                             name = entry.name,
                             record = entry.record,

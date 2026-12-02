@@ -187,7 +187,7 @@ fun ExemptionInputScreen(viewModel: AppViewModel) {
                             )
                             .popInOnInitialLoad(index + 1)
                     ) {
-                        Box(modifier = if (isOrphan) Modifier.widthIn(max = 460.dp).fillMaxWidth() else Modifier.fillMaxWidth()) {
+                        Box(modifier = (if (isOrphan) Modifier.widthIn(max = 460.dp).fillMaxWidth() else Modifier.fillMaxWidth()).animateContentSize(spring(dampingRatio = 0.78f, stiffness = 240f))) {
                             SubjectInputRow(
                             subjectName = subject.name,
                             isOptional = subject.optional,
