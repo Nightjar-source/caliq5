@@ -29,7 +29,11 @@ object PdfReportHtmlBuilder {
         return if (dec >= 6 && (f == 74.0 || f == 89.0)) f + 1.0 else raw
     }
 
-    fun build(result: ResultDisplayState, dateTimeStr: String = ""): String {
+    fun build(
+        result: ResultDisplayState,
+        dateTimeStr: String = "",
+        iconSrc: String = APP_ICON_URL
+    ): String {
         val themeHex = DataRepository.cachedSettings?.primaryColor?.takeIf { it.isNotBlank() } ?: "#EC4899"
         val primaryColor = if (themeHex.equals("#800020", true) || themeHex.equals("#9E1B3E", true)) "#D41145" else themeHex
 
@@ -170,9 +174,9 @@ object PdfReportHtmlBuilder {
         val dateDisplay = if (dateTimeStr.isNotBlank()) "تاريخ الطباعة: ${esc(dateTimeStr)}" else ""
         return """
             <div dir="rtl" style="position:relative;font-family:'Tajawal','Segoe UI',Tahoma,Arial,sans-serif;background:#FFFFFF;color:#0F172A;padding:28px 30px;direction:rtl;text-align:right;max-width:794px;margin:0 auto;box-sizing:border-box;min-height:980px;display:flex;flex-direction:column;">
-                <img src="$APP_ICON_URL" crossorigin="anonymous" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;opacity:0.07;pointer-events:none;z-index:1;" />
+                <img src="$iconSrc" crossorigin="anonymous" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:300px;height:300px;opacity:0.07;pointer-events:none;z-index:1;" />
                 <div style="display:flex;align-items:center;gap:14px;border-bottom:2px solid #E2E8F0;padding-bottom:14px;margin-bottom:20px;position:relative;z-index:2;">
-                    <img src="$APP_ICON_URL" crossorigin="anonymous" style="width:54px;height:54px;border-radius:12px;object-fit:cover;" />
+                    <img src="$iconSrc" crossorigin="anonymous" style="width:54px;height:54px;border-radius:12px;object-fit:cover;" />
                     <div>
                         <div style="color:$primaryColor;font-size:20px;font-weight:bold;line-height:1.2;">تطبيق الاعفاء والسعي</div>
                         <div style="color:#475569;font-size:13.5px;margin-top:4px;">${esc(result.title)}</div>
