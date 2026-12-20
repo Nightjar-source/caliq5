@@ -143,21 +143,29 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Install WiX Toolset for Direct Windows EXE
-        run: choco install wixtoolset -y
+      - name: Build Windows App Distributable
+        run: ./gradlew :desktopApp:createDistributable --no-daemon --stacktrace
 
-      - name: Build Direct Windows Installer (EXE)
-        run: ./gradlew :desktopApp:packageExe --no-daemon --stacktrace
+      - name: Build Fast Arabic Inno Setup Installer (EXE)
+        shell: pwsh
+        run: |
+          $iscc = "C:\Program Files (x86)\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y
+          }
+          & $iscc "installer\caliq5.iss"
 
       - name: Locate Windows EXE
         id: find_exe
         shell: pwsh
         run: |
-          $exe = Get-ChildItem -Path "desktopApp/build/compose/binaries/main/exe" -Filter "*.exe" | Select-Object -First 1
+          $exe = Get-ChildItem -Path "desktopApp/build/inno" -Filter "*.exe" | Select-Object -First 1
           if ($exe) {
             $dest = "Caliq5-${{ github.ref_name }}-windows-setup.exe"
             Copy-Item $exe.FullName $dest -Force
             echo "exe_path=$dest" >> $env:GITHUB_OUTPUT
+          } else {
+            throw "Inno Setup EXE not found!"
           }
 
       - name: Upload Windows EXE Artifact

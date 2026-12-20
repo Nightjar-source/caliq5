@@ -39,7 +39,11 @@ private fun printHtmlReport(html: String, fileTitle: String): Unit = js("""
 actual object PdfExporter {
     actual suspend fun export(result: ResultDisplayState) {
         try {
-            val html = PdfReportHtmlBuilder.build(result, iconSrc = "icon.png")
+            val html = PdfReportHtmlBuilder.build(
+                result = result,
+                dateTimeStr = com.Nightjar.caliq5.utils.getFormattedDateTime(),
+                iconSrc = "icon.png"
+            )
             printHtmlReport(html, result.title)
         } catch (t: Throwable) {
             println("PdfExporter.wasmJs error: ${t.message}")

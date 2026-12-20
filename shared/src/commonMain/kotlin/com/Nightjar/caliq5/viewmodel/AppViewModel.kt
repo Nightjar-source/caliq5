@@ -933,41 +933,6 @@ class AppViewModel : ViewModel() {
         }
     }
 
-    private fun getCurrentDateString(): String {
-        return try {
-            val instant = kotlinx.datetime.Instant.fromEpochMilliseconds(com.Nightjar.caliq5.utils.currentTimeMillis())
-            val tz = try {
-                kotlinx.datetime.TimeZone.currentSystemDefault()
-            } catch (_: Throwable) {
-                kotlinx.datetime.TimeZone.UTC
-            }
-            val localDateTime = instant.toLocalDateTime(tz)
-        
-        val dayOfWeekAr = when (localDateTime.dayOfWeek) {
-            kotlinx.datetime.DayOfWeek.MONDAY -> "الاثنين"
-            kotlinx.datetime.DayOfWeek.TUESDAY -> "الثلاثاء"
-            kotlinx.datetime.DayOfWeek.WEDNESDAY -> "الأربعاء"
-            kotlinx.datetime.DayOfWeek.THURSDAY -> "الخميس"
-            kotlinx.datetime.DayOfWeek.FRIDAY -> "الجمعة"
-            kotlinx.datetime.DayOfWeek.SATURDAY -> "السبت"
-            kotlinx.datetime.DayOfWeek.SUNDAY -> "الأحد"
-            else -> ""
-        }
-        
-        val year = localDateTime.year
-        val month = localDateTime.monthNumber
-        val day = localDateTime.dayOfMonth
-        
-        val hour24 = localDateTime.hour
-        val amPm = if (hour24 >= 12) "مساءاً" else "صباحاً"
-        val hour12 = if (hour24 % 12 == 0) 12 else hour24 % 12
-        
-        val minute = localDateTime.minute.toString().padStart(2, '0')
-        val second = localDateTime.second.toString().padStart(2, '0')
-        
-        "$dayOfWeekAr $day-$month-$year | $hour12:$minute:$second $amPm"
-        } catch (_: Throwable) {
-            "اليوم"
-        }
-    }
+    private fun getCurrentDateString(): String =
+        com.Nightjar.caliq5.utils.getFormattedDateTime()
 }
