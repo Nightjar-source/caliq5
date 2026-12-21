@@ -73,9 +73,6 @@ actual object PdfExporter {
                     tempHtml.delete()
 
                     if (pdfFile.exists() && pdfFile.length() > 0L) {
-                        if (Desktop.isDesktopSupported()) {
-                            Desktop.getDesktop().open(pdfFile)
-                        }
                         return@withContext
                     }
                 }
@@ -83,9 +80,6 @@ actual object PdfExporter {
                 // Fallback only if neither Edge nor Chrome is installed
                 val htmlFile = File(outDir, "Caliq5_$timestamp.html")
                 htmlFile.writeText(fullHtml, Charsets.UTF_8)
-                if (Desktop.isDesktopSupported()) {
-                    Desktop.getDesktop().open(htmlFile)
-                }
             } catch (_: Throwable) {
             }
         }
