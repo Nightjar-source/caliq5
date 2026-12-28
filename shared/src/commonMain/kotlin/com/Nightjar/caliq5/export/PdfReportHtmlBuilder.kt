@@ -56,11 +56,11 @@ object PdfReportHtmlBuilder {
                         <div style="margin-top:6px;font-size:11.5px;color:#FFFFFF;opacity:0.9;">المعدل العام لا يخضع لقاعدة جبر الكسور (85% هو الحد الأدنى)</div>
                     </div>
                     <div style="$cardStyle">
-                        <h3 style="$H3_STYLE_PLACEHOLDER">حالة الإعفاء (${esc(d.className)})</h3>
+                        <h3 style="$h3Style">حالة الإعفاء (${esc(d.className)})</h3>
                         <p style="font-weight:bold;color:$statusColor;margin:4px 0;font-size:14px;">${esc(d.exemptionStatus.primary)}</p>
                         ${if (d.exemptionStatus.secondary.isNotBlank()) "<p style='font-weight:bold;color:#28A745;margin:4px 0;font-size:13.5px;'>${esc(d.exemptionStatus.secondary)}</p>" else ""}
                     </div>
-                """.trimIndent().replace("\$H3_STYLE_PLACEHOLDER", h3Style))
+                """.trimIndent())
                 if (d.individualExemptions.isNotEmpty()) {
                     body.append("<div style='$cardStyle'><h3 style='$h3Style'>مواد الإعفاء الفردي (90% فأكثر)</h3><table style='$tableStyle'><tr><th style='$thStyle'>المادة</th><th style='$thStyle'>الدرجة</th></tr>")
                     d.individualExemptions.forEach { g ->
